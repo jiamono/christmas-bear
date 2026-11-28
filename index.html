@@ -103,8 +103,11 @@ footer code{font-size:12px;word-break:break-all}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}canvas.snow{display:none}}
 .sfx{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:4px 0;padding:10px 14px;border:2px dashed var(--gold);border-radius:16px;background:var(--gold-soft);font-family:var(--round);font-size:15px}
 .sfx small{font-family:var(--body);font-size:12px;color:var(--muted)}
-.master{margin:14px auto;scroll-margin-top:200px}
-.cue{scroll-margin-top:200px}
+.master{margin:0 auto;padding-top:8px;padding-bottom:8px;scroll-margin-top:0}
+.master details{padding:6px 12px!important}
+.master summary{font-size:16px!important}
+.master details[open] .mscroll{max-height:45vh;overflow:auto}
+.cue{scroll-margin-top:260px}
 .master details{background:var(--paper);border:3px solid var(--green);border-radius:22px;padding:12px 14px}
 .master summary{cursor:pointer;font-family:var(--round);font-size:19px;color:var(--green);list-style-position:inside}
 .master summary small{display:block;font-family:var(--body);font-size:12.5px;color:var(--muted);margin-top:2px}
@@ -116,7 +119,8 @@ footer code{font-size:12px;word-break:break-all}
 .master td.n,.master td.ro,.master td:nth-child(2){white-space:nowrap}.master td.n a{color:var(--red);font-variant-numeric:tabular-nums}
 .master td.ln{min-width:260px}.master td.hi{color:var(--muted);min-width:110px}
 .master tbody tr:nth-child(even){background:color-mix(in srgb,var(--line) 25%,transparent)}
-.mixbar{position:sticky;top:0;padding-top:max(8px,env(safe-area-inset-top,0px));z-index:20;background:var(--paper);border-bottom:3px solid var(--red);box-shadow:0 3px 10px rgba(0,0,0,.08);padding:8px max(16px,env(safe-area-inset-left,0px)) 8px}
+.topstick{position:sticky;top:0;z-index:20;background:var(--bg);padding-top:env(safe-area-inset-top,0px);box-shadow:0 4px 12px rgba(0,0,0,.10)}
+.mixbar{position:relative;background:var(--paper);border-bottom:3px solid var(--red);box-shadow:0 3px 10px rgba(0,0,0,.08);padding:8px max(16px,env(safe-area-inset-left,0px)) 8px}
 .mixbar .in{max-width:980px;margin:0 auto;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .mixbar .lb{font-family:var(--round);font-size:15px;color:var(--red);white-space:nowrap}
 .mixbar .lb small{display:block;white-space:normal;font-family:var(--body);font-size:11.5px;color:var(--muted)}
@@ -124,6 +128,7 @@ footer code{font-size:12px;word-break:break-all}
 .mixbar audio{flex:1 1 260px;min-width:0;width:100%;height:40px}
 </style>
 
+<div class="topstick">
 <div class="mixbar" role="region" aria-label="總合成">
   <div class="in">
     <div class="lb">🎄 總合成完整版 <span id="mixlen">（1.25 倍速，約 7 分 21 秒）</span><small>前奏 15 秒《Jingle Bells》＋結尾配樂《平安夜》（皆為公版旋律自製合成）；全劇對白已做音量與音色平衡</small></div>
@@ -142,6 +147,7 @@ footer code{font-size:12px;word-break:break-all}
     </table></div>
   </details>
 </section>
+</div>
 
 <header class="hero">
   <canvas class="snow" id="snow" aria-hidden="true"></canvas>
@@ -194,7 +200,7 @@ footer code{font-size:12px;word-break:break-all}
       <div class="ctl">
         <button class="btn" id="fIssue">只看有問題的句子</button>
         <button class="btn on" id="fAd">顯示即興 take</button>
-        <a class="btn" href="#master" onclick="var d=document.querySelector('#master details');if(d)d.open=true">📋 原始配音大表</a>
+        <a class="btn" href="#master" onclick="event.preventDefault();var d=document.querySelector('#master details');if(d)d.open=true;window.scrollTo({top:0,behavior:'smooth'})">📋 原始配音大表</a>
       </div>
     </div>
   </div>
