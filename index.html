@@ -124,7 +124,8 @@ footer code{font-size:12px;word-break:break-all}
 .mixbar .in{max-width:980px;margin:0 auto;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .mixbar .lb{font-family:var(--round);font-size:15px;color:var(--red);white-space:nowrap}
 .mixbar .lb small{display:block;white-space:normal;font-family:var(--body);font-size:11.5px;color:var(--muted)}
-.mixbar .spd{display:flex;gap:6px}
+.mixbar .spd{display:flex;gap:6px;flex-wrap:wrap}
+.mixbar .btn.dl{text-decoration:none;color:var(--green);border-color:var(--green)}
 .mixbar audio{flex:1 1 260px;min-width:0;width:100%;height:40px}
 </style>
 
@@ -132,7 +133,7 @@ footer code{font-size:12px;word-break:break-all}
 <div class="mixbar" role="region" aria-label="總合成">
   <div class="in">
     <div class="lb">🎄 總合成完整版 <span id="mixlen">（1.25 倍速，約 7 分 30 秒）</span><small>前奏 15 秒《Jingle Bells》＋結尾配樂《平安夜》（皆為公版旋律自製合成）；全劇對白已做音量與音色平衡</small></div>
-    <div class="spd" role="group" aria-label="語速"><button class="btn on" data-rate="1.25">1.25 倍速</button><button class="btn" data-rate="1">原速</button></div>
+    <div class="spd" role="group" aria-label="語速"><button class="btn on" data-rate="1.25">1.25 倍速</button><button class="btn" data-rate="1">原速</button><a class="btn dl" id="dlmix" href="clips/full_mix_hq.mp3" download="聖誕樹上的大熊娃娃_總合成_1.25倍.mp3" data-fast="clips/full_mix_hq.mp3" data-slow="clips/full_mix_1x_hq.mp3">⬇ 下載</a></div>
     <audio id="fullmix" controls preload="none" src="clips/full_mix.mp3" data-fast="clips/full_mix.mp3" data-slow="clips/full_mix_1x.mp3"></audio>
   </div>
 </div>
@@ -341,6 +342,7 @@ render();
 if(!fm||!a)return;fm.addEventListener('play',function(){try{a.pause()}catch(e){}});a.addEventListener('play',function(){try{fm.pause()}catch(e){}});
 function setRate(r){a.defaultPlaybackRate=r;a.playbackRate=r;try{a.preservesPitch=true}catch(e){}
 var src=r>1?fm.dataset.fast:fm.dataset.slow;if(fm.getAttribute('src')!==src){fm.pause();fm.setAttribute('src',src);fm.load();}
+var dl=document.getElementById('dlmix');if(dl){dl.href=r>1?dl.dataset.fast:dl.dataset.slow;dl.setAttribute('download',r>1?'聖誕樹上的大熊娃娃_總合成_1.25倍.mp3':'聖誕樹上的大熊娃娃_總合成_原速.mp3');dl.title='下載高音質 '+(r>1?'1.25 倍速':'原速')+' 版';}
 len.textContent=r>1?'（1.25 倍速，約 7 分 30 秒）':'（原速，約 9 分 19 秒）';
 document.querySelectorAll('.spd .btn').forEach(function(b){b.classList.toggle('on',+b.dataset.rate===r)});}
 document.querySelectorAll('.spd .btn').forEach(function(b){b.onclick=function(){setRate(+b.dataset.rate)}});
